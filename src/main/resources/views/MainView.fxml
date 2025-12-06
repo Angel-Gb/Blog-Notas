@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.blogdenotas.controladores.MainController">
+
+    <left>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Buscar notas:"/>
+            <TextField fx:id="txtBuscar" promptText="Escribe palabra clave..."/>
+
+            <TableView fx:id="tablaNotas" prefWidth="420" prefHeight="480">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="300"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Título:"/>
+            <TextField fx:id="txtTitulo" promptText="Título de la nota..."/>
+            <Label text="Contenido:"/>
+            <TextArea fx:id="txtContenido" prefRowCount="15" wrapText="true" promptText="Escribe aquí la nota..."/>
+
+            <HBox spacing="8">
+                <Button fx:id="btnAgregar" text="Agregar" onAction="#onAgregar"/>
+                <Button fx:id="btnGuardarCambios" text="Guardar cambios" onAction="#onGuardarCambios"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+                <Button text="Limpiar" onAction="#onLimpiar"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
